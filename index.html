@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="Daily">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="./manifest.json">
-<title>Daily</title>
+<link rel="apple-touch-icon" href="./icon-180.png">
+<title>Daily 30min</title>
 <style>
 /* ── SF Pro via system font stack ── */
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -51,7 +52,7 @@ html, body {
 .app {
   display: flex; flex-direction: column;
   height: 100dvh;
-  max-width: 430px; margin: 0 auto;
+  max-width: 100%; margin: 0 auto;
   background: var(--bg);
 }
 
@@ -109,29 +110,31 @@ html, body {
 
 /* ── LEFT PANEL ── */
 .left-panel {
-  width: 158px; min-width: 158px; display: flex; flex-direction: column;
+  width: 320px; min-width: 320px; display: flex; flex-direction: column;
   border-right: 0.5px solid var(--rule); background: var(--surface); overflow: hidden;
 }
 .section-hdr {
-  padding: 10px 14px 8px; border-bottom: 0.5px solid var(--rule);
+  padding: 14px 20px 10px; border-bottom: 0.5px solid var(--rule);
   display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
 }
 .section-label {
   font-size: 11px; font-weight: 600; letter-spacing: -0.1px;
   color: var(--ink-3); text-transform: uppercase; font-feature-settings: 'ss01';
 }
+.section-title { display: flex; align-items: baseline; gap: 12px; }
 .add-btn {
-  width: 20px; height: 20px; background: var(--blue); border-radius: 10px;
+  width: 24px; height: 24px; background: var(--blue); border: 0; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
-  color: white; font-size: 16px; line-height: 1;
+  color: white; font-size: 17px; line-height: 1;
   cursor: pointer; font-weight: 300; user-select: none; transition: opacity 0.1s; flex-shrink: 0;
 }
 .add-btn:active { opacity: 0.6; }
-
-.prog-wrap { padding: 7px 14px; border-bottom: 0.5px solid var(--rule); flex-shrink: 0; }
-.prog-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.inline-add { display: flex; align-items: center; gap: 8px; padding: 8px 20px 7px; min-height: 47px; }
+.inline-add input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; }
+.inline-add input::placeholder { color: var(--ink-4); }
+.inline-add:focus-within { background: #F7FAFF; }
+.prog-wrap { padding: 0 20px 10px; border-bottom: 0.5px solid var(--rule); flex-shrink: 0; }
 .prog-pct { font-family: var(--mono); font-size: 12px; color: var(--ink-2); letter-spacing: -0.3px; }
-.prog-lbl { font-size: 9px; color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.02em; }
 .prog-track { height: 2px; background: var(--rule); border-radius: 1px; overflow: hidden; }
 .prog-fill { height: 100%; background: var(--blue); border-radius: 1px; transition: width 0.4s cubic-bezier(.4,0,.2,1); }
 
@@ -139,7 +142,7 @@ html, body {
 .task-list::-webkit-scrollbar { width: 0; }
 .task-item {
   display: flex; align-items: flex-start; gap: 8px;
-  padding: 9px 14px; cursor: pointer; transition: background 0.1s;
+  padding: 10px 20px; cursor: pointer; transition: background 0.1s;
 }
 .task-item:active { background: var(--bg); }
 .task-item.done .task-text { color: var(--ink-4); text-decoration: line-through; }
@@ -160,7 +163,7 @@ html, body {
 
 .must-section { flex: 0 0 auto; }
 .must-section .section-label { color: var(--ink-2); }
-.must-list-wrap { max-height: 185px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.must-list-wrap { max-height: 230px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .must-list-wrap::-webkit-scrollbar { width: 0; }
 .good-section {
   flex: 1; display: flex; flex-direction: column; overflow: hidden;
@@ -176,7 +179,6 @@ html, body {
   border-bottom: 0.5px solid var(--rule);
   display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
 }
-.hint { font-size: 11px; color: var(--ink-4); }
 .timeline-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .timeline-scroll::-webkit-scrollbar { width: 0; }
 
@@ -330,6 +332,9 @@ html, body {
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 .modal-bg.show { display: flex; }
+#modal-task { align-items: center; }
+#modal-task .modal { border-radius: 16px; padding: 24px; max-height: calc(100vh - 48px); box-shadow: 0 18px 48px rgba(0,0,0,0.18); }
+#modal-task .modal-handle { display: none; }
 .modal {
   background: var(--surface); border-radius: 20px 20px 0 0;
   width: 100%; max-width: 430px; padding: 12px 20px;
@@ -352,6 +357,10 @@ html, body {
 }
 .modal input:focus, .modal textarea:focus { border-color: var(--blue); }
 .modal textarea { min-height: 90px; line-height: 1.5; }
+.task-preview { padding: 12px 14px; border-radius: 10px; background: var(--bg); font-size: 14px; font-weight: 600; color: var(--ink-2); word-break: break-word; }
+.time-selects { display: flex; align-items: center; gap: 9px; }
+.time-selects select { width: 90px; height: 43px; padding: 0 12px; border: 0.5px solid var(--rule); border-radius: 9px; background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 17px; }
+.time-selects span { color: var(--ink-3); font-size: 18px; }
 .modal-row { display: flex; gap: 10px; margin-top: 18px; }
 .modal-btn {
   flex: 1; padding: 14px; border-radius: 12px; border: none;
@@ -367,9 +376,16 @@ html, body {
 .tag-pick {
   padding: 7px 13px; border-radius: 20px; font-size: 13px; font-weight: 600;
   cursor: pointer; border: 1.5px solid transparent; transition: all 0.12s;
-  user-select: none; letter-spacing: -0.1px;
+  user-select: none; letter-spacing: -0.1px; font-family: var(--sans);
 }
 .tag-pick.sel { border-color: var(--blue); }
+.tag-add { padding: 7px 12px; border: 1px dashed var(--ink-4); border-radius: 20px; background: var(--surface); color: var(--blue); font-size: 13px; font-weight: 600; cursor: pointer; }
+.category-color-row { display: flex; align-items: center; gap: 12px; }
+.modal .category-color-row input[type=color] { width: 56px; height: 42px; padding: 4px; cursor: pointer; }
+.category-color-row span { color: var(--ink-3); font-size: 12px; }
+#modal-category { align-items: center; z-index: 120; }
+#modal-category .modal { border-radius: 16px; padding: 24px; max-height: calc(100vh - 48px); box-shadow: 0 18px 48px rgba(0,0,0,0.18); }
+#modal-category .modal-handle { display: none; }
 
 .link-list {
   max-height: 150px; overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -402,7 +418,6 @@ html, body {
 .report-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 0.5px solid var(--rule); font-size: 15px; }
 .report-val { font-family: var(--mono); color: var(--ink); letter-spacing: -0.3px; }
 
-.info-box { background: var(--blue-dim); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #0040AA; line-height: 1.5; margin-top: 14px; }
 .settings-item {
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 16px; background: var(--bg); border-radius: 12px;
@@ -422,6 +437,34 @@ html, body {
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .toast.show { opacity: 1; }
+
+@media (max-width: 600px) {
+  .app { width: 100%; height: 100dvh; }
+  .left-panel { width: 43%; min-width: 0; max-width: 180px; }
+  .section-hdr { padding: 10px 10px 8px; }
+  .section-title { gap: 7px; }
+  .inline-add { padding: 6px 10px; gap: 5px; min-height: 43px; }
+  .inline-add input { font-size: 16px; }
+  .add-btn { width: 25px; height: 25px; border-radius: 50%; }
+  .prog-wrap { padding: 0 10px 8px; }
+  .task-item { padding: 9px 10px; gap: 6px; }
+  .task-text { font-size: 12px; }
+  .task-del { opacity: 1; width: 22px; height: 22px; margin-top: 0; }
+  .must-list-wrap { max-height: 31dvh; }
+  .timeline-hdr { padding: 10px 9px 8px; }
+  .time-slot { min-height: 48px; }
+  .slot-body { padding: 8px; }
+  .slot-note-text { font-size: 11px; }
+  .top-bar, .cal-top { padding-top: max(env(safe-area-inset-top), 44px); }
+  .bottom-bar { padding-bottom: max(env(safe-area-inset-bottom), 10px); }
+  #modal-task, #modal-category { align-items: flex-end; }
+  #modal-task .modal, #modal-category .modal {
+    width: 100%; max-width: 430px; border-radius: 20px 20px 0 0;
+    padding: 12px 20px max(env(safe-area-inset-bottom), 28px);
+    max-height: min(90dvh, 700px); overflow-y: auto; box-shadow: none;
+  }
+  #modal-task .modal-handle, #modal-category .modal-handle { display: block; }
+}
 </style>
 </head>
 <body>
@@ -447,22 +490,20 @@ html, body {
       <div class="left-panel">
         <div class="must-section">
           <div class="section-hdr">
-            <span class="section-label">Must</span>
-            <div class="add-btn" onclick="openAddTask('must')">+</div>
+            <div class="section-title"><span class="section-label">Must</span><span class="prog-pct" id="must-pct">0%</span></div>
           </div>
+          <div class="inline-add"><input id="must-input" type="text" maxlength="500" placeholder="할 일" aria-label="Must 할 일 입력" onkeydown="handleTaskInput(event,'must')"><button class="add-btn" type="button" aria-label="Must 목표 시간 지정 후 추가" onclick="openTaskTime('must')">+</button></div>
           <div class="prog-wrap">
-            <div class="prog-row"><span class="prog-lbl">완료율</span><span class="prog-pct" id="must-pct">0%</span></div>
             <div class="prog-track"><div class="prog-fill" id="must-bar" style="width:0%"></div></div>
           </div>
           <div class="must-list-wrap"><div class="task-list" id="must-list"></div></div>
         </div>
         <div class="good-section">
           <div class="section-hdr">
-            <span class="section-label">Good</span>
-            <div class="add-btn" onclick="openAddTask('good')" style="background:var(--ink-3);">+</div>
+            <div class="section-title"><span class="section-label">Good</span><span class="prog-pct" id="good-pct">0%</span></div>
           </div>
+          <div class="inline-add"><input id="good-input" type="text" maxlength="500" placeholder="할 일" aria-label="Good 할 일 입력" onkeydown="handleTaskInput(event,'good')"><button class="add-btn" type="button" aria-label="Good 목표 시간 지정 후 추가" onclick="openTaskTime('good')" style="background:var(--ink-3);">+</button></div>
           <div class="prog-wrap">
-            <div class="prog-row"><span class="prog-lbl">완료율</span><span class="prog-pct" id="good-pct">0%</span></div>
             <div class="prog-track"><div class="prog-fill" id="good-bar" style="width:0%"></div></div>
           </div>
           <div class="task-list" id="good-list" style="flex:1;"></div>
@@ -471,7 +512,6 @@ html, body {
       <div class="right-panel">
         <div class="timeline-hdr">
           <span class="section-label" style="color:var(--blue);">Timeline</span>
-          <span class="hint">탭하여 기록</span>
         </div>
         <div class="timeline-scroll" id="timeline-scroll">
           <div id="timeline-slots"></div>
@@ -521,14 +561,13 @@ html, body {
 <div class="modal-bg" id="modal-task">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title" id="modal-task-title">추가</div>
-    <span class="field-label">내용</span>
-    <input type="text" id="task-input" placeholder="할 일을 입력하세요" />
-    <span class="field-label">목표 시간 (선택)</span>
-    <input type="time" id="task-time" />
+    <div class="modal-title" id="modal-task-title">목표 시간</div>
+    <div class="task-preview" id="task-preview"></div>
+    <span class="field-label">목표 시간</span>
+    <div class="time-selects"><select id="task-hour" aria-label="목표 시간 시"></select><span>:</span><select id="task-minute" aria-label="목표 시간 분"></select></div>
     <div class="modal-row">
       <button class="modal-btn btn-cancel" onclick="closeModal('modal-task')">취소</button>
-      <button class="modal-btn btn-ok" onclick="saveTask()">추가</button>
+      <button class="modal-btn btn-ok" onclick="saveTask()">이 시간으로 추가</button>
     </div>
   </div>
 </div>
@@ -541,7 +580,7 @@ html, body {
     <span class="field-label">카테고리</span>
     <div class="tag-picker" id="tag-picker"></div>
     <span class="field-label">메모</span>
-    <textarea id="slot-note-input" placeholder="이 시간에 무엇을 했나요?"></textarea>
+    <textarea id="slot-note-input"></textarea>
     <span class="field-label">할 일 연결</span>
     <div class="link-list" id="link-list"></div>
     <div class="modal-row">
@@ -572,7 +611,6 @@ html, body {
     <input type="time" id="notif-end" value="22:00" />
     <span class="field-label">리포트 알림</span>
     <input type="time" id="notif-report" value="22:30" />
-    <div class="info-box">30분마다 기록 알림 + 설정 시각에 리포트 알림이 전송됩니다.<br>탭이 열려 있어야 작동합니다.</div>
     <div class="modal-row">
       <button class="modal-btn btn-cancel" onclick="closeModal('modal-notif')">취소</button>
       <button class="modal-btn btn-ok" onclick="saveNotif()">저장</button>
@@ -586,9 +624,28 @@ html, body {
     <div class="modal-handle"></div>
     <div class="modal-title">설정</div>
     <div class="settings-item" onclick="exportData()"><span>데이터 내보내기</span><span style="color:var(--ink-3);font-size:14px;">JSON →</span></div>
+    <div class="settings-item" onclick="importData()"><span>데이터 가져오기</span><span style="color:var(--ink-3);font-size:14px;">JSON ←</span></div>
+    <div class="settings-item" onclick="openCategoryModal(false)"><span>카테고리 추가</span><span style="color:var(--ink-3);font-size:14px;">＋</span></div>
+    <div class="settings-item" onclick="showDataLocation()"><span>저장 위치 확인</span><span style="color:var(--ink-3);font-size:14px;">↗</span></div>
     <div class="settings-item danger" onclick="clearToday()"><span>이 날 데이터 초기화</span></div>
     <div class="settings-item danger" onclick="clearAll()"><span>전체 데이터 삭제</span></div>
     <button class="modal-btn btn-cancel" style="width:100%;margin-top:16px;" onclick="closeModal('modal-settings')">닫기</button>
+  </div>
+</div>
+
+<!-- CATEGORY ADD -->
+<div class="modal-bg" id="modal-category">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">카테고리 추가</div>
+    <span class="field-label">이름</span>
+    <input type="text" id="category-name" maxlength="24" aria-label="새 카테고리 이름" />
+    <span class="field-label">색상</span>
+    <div class="category-color-row"><input type="color" id="category-color" value="#007AFF" aria-label="새 카테고리 색상" /></div>
+    <div class="modal-row">
+      <button class="modal-btn btn-cancel" onclick="closeModal('modal-category')">취소</button>
+      <button class="modal-btn btn-ok" onclick="addCategory()">추가</button>
+    </div>
   </div>
 </div>
 
@@ -612,8 +669,8 @@ html, body {
 // ── CONSTANTS ──
 const TAGS=['empty','work','break','meeting','meal','exercise'];
 const TL={empty:'없음',work:'업무',break:'휴식',meeting:'미팅',meal:'식사',exercise:'운동'};
-const TC={work:'tag-work',break:'tag-break',meeting:'tag-meeting',meal:'tag-meal',exercise:'tag-exercise'};
 const TP={work:'#DDEEFF:#0051A8',break:'#D4F5DF:#1A6B33',meeting:'#EEE5FF:#5128A8',meal:'#FFF3D0:#7A4F00',exercise:'#FFE0EC:#A8004A',empty:'#F2F2F7:#8E8E93'};
+const CATEGORY_KEY='__categories';
 const DAYS=['일','월','화','수','목','금','토'];
 const MONTHS=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
 const SK='daily_v3';
@@ -627,8 +684,20 @@ function scoreColor(s){
 }
 
 // ── STORAGE ──
-const loadAll=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch{return{};}};
-const saveAll=d=>{try{localStorage.setItem(SK,JSON.stringify(d));showToast();}catch{}};
+const loadAll=()=>{
+  if(window.dailyDesktop){
+    try{return window.dailyDesktop.loadAll();}
+    catch(error){alert(`기록을 불러오지 못했습니다. 파일을 확인해 주세요.\n${error.message}`);throw error;}
+  }
+  try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch{return{};}
+};
+const saveAll=d=>{
+  try{
+    if(window.dailyDesktop)window.dailyDesktop.saveAll(d);
+    else localStorage.setItem(SK,JSON.stringify(d));
+    showToast();
+  }catch(error){alert(`저장 실패: ${error.message}`);throw error;}
+};
 function mkSlots(){const s=[];for(let h=6;h<=23;h++)for(let m of[0,30])s.push({hour:h,min:m,tag:'empty',note:'',linkedIds:[]});return s;}
 function getDay(k){
   const all=loadAll();
@@ -649,6 +718,39 @@ function calcScore(data){
 // ── STATE ──
 let offset=0,key,musts,goods,slots;
 let cType='must',editIdx=-1,selTag='empty',linkIds=[];
+let customCategories=[],categoryFromSlot=false;
+
+function loadCategories(){customCategories=loadAll()[CATEGORY_KEY]||[];}
+function categoryInfo(tag){
+  if(TL[tag]){const[background,color]=TP[tag].split(':');return{name:TL[tag],background,color};}
+  const custom=customCategories.find(category=>category.id===tag);
+  if(custom)return{name:custom.name,background:custom.color+'22',color:custom.color};
+  return{name:'기타',background:'#F2F2F7',color:'#8E8E93'};
+}
+function openCategoryModal(fromSlot){
+  categoryFromSlot=fromSlot;
+  document.getElementById('category-name').value='';
+  document.getElementById('category-color').value='#007aff';
+  document.getElementById('modal-category').classList.add('show');
+  setTimeout(()=>document.getElementById('category-name').focus(),100);
+}
+function addCategory(){
+  const name=document.getElementById('category-name').value.trim();
+  const color=document.getElementById('category-color').value.toUpperCase();
+  if(!name){document.getElementById('category-name').focus();return;}
+  if(customCategories.length>=100){alert('카테고리는 최대 100개까지 추가할 수 있습니다.');return;}
+  if(Object.values(TL).some(value=>value.toLocaleLowerCase()===name.toLocaleLowerCase())||customCategories.some(category=>category.name.toLocaleLowerCase()===name.toLocaleLowerCase())){
+    alert('이미 같은 이름의 카테고리가 있습니다.');return;
+  }
+  const category={id:'custom_'+crypto.randomUUID(),name,color};
+  const next=[...customCategories,category];
+  const all=loadAll();all[CATEGORY_KEY]=next;saveAll(all);
+  customCategories=next;
+  if(categoryFromSlot){selTag=category.id;renderTagPicker();}
+  closeModal('modal-category');
+  renderTimeline();
+  renderCalendar();
+}
 
 function getKey(o=0){const d=new Date();d.setDate(d.getDate()+o);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function loadDay(){key=getKey(offset);const data=getDay(key);musts=data.mustTasks;goods=data.goodTasks;slots=data.slots;}
@@ -677,14 +779,14 @@ function renderTasks(){
       <div class="cb">${t.done?'✓':''}</div>
       <div style="flex:1;min-width:0;">
         <div class="task-text">${esc(t.text)}</div>
-        ${t.time?`<div class="task-sub">${t.time}</div>`:''}
+        ${t.time?`<div class="task-sub">${esc(t.time)}</div>`:''}
       </div>
       <div class="task-del" onclick="delTask(event,${t.id},'must')">✕</div>
     </div>`).join('');
   document.getElementById('good-list').innerHTML=goods.map(t=>`
     <div class="task-item${t.done?' done':''}" onclick="toggleTask(${t.id},'good')">
       <div class="cb">${t.done?'✓':''}</div>
-      <div style="flex:1;min-width:0;"><div class="task-text">${esc(t.text)}</div></div>
+      <div style="flex:1;min-width:0;"><div class="task-text">${esc(t.text)}</div>${t.time?`<div class="task-sub">${esc(t.time)}</div>`:''}</div>
       <div class="task-del" onclick="delTask(event,${t.id},'good')">✕</div>
     </div>`).join('');
   const mp=musts.length?Math.round(musts.filter(t=>t.done).length/musts.length*100):0;
@@ -701,19 +803,36 @@ function delTask(e,id,type){
   slots.forEach(s=>{s.linkedIds=s.linkedIds.filter(x=>x!==id);});
   persist();renderTasks();renderTimeline();
 }
-function openAddTask(type){
+function handleTaskInput(event,type){
+  if(event.key==='Enter'&&!event.isComposing){event.preventDefault();addTask(type,'');}
+}
+function addTask(type,time){
+  const input=document.getElementById(`${type}-input`);
+  const text=input.value.trim();if(!text){input.focus();return;}
+  const id=Date.now();
+  const task={id,text,done:false,time};
+  if(type==='must')musts.push(task);else goods.push(task);
+  persist();renderTasks();input.value='';input.focus();
+}
+function openTaskTime(type){
+  const input=document.getElementById(`${type}-input`);
+  if(!input.value.trim()){input.focus();return;}
   cType=type;
   document.getElementById('modal-task-title').textContent=type==='must'?'Must 추가':'Good 추가';
-  document.getElementById('task-input').value='';document.getElementById('task-time').value='';
+  document.getElementById('task-preview').textContent=input.value.trim();
+  const now=new Date();let hour=now.getHours(),minute=Math.ceil((now.getMinutes()+1)/5)*5;
+  if(minute>=60){hour=(hour+1)%24;minute=0;}
+  const hours=document.getElementById('task-hour'),minutes=document.getElementById('task-minute');
+  hours.innerHTML=Array.from({length:24},(_,i)=>`<option value="${i}">${String(i).padStart(2,'0')}</option>`).join('');
+  minutes.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i*5}">${String(i*5).padStart(2,'0')}</option>`).join('');
+  hours.value=String(hour);minutes.value=String(minute);
   document.getElementById('modal-task').classList.add('show');
-  setTimeout(()=>document.getElementById('task-input').focus(),300);
 }
 function saveTask(){
-  const text=document.getElementById('task-input').value.trim();if(!text)return;
-  const id=Date.now();
-  if(cType==='must')musts.push({id,text,done:false,time:document.getElementById('task-time').value});
-  else goods.push({id,text,done:false});
-  closeModal('modal-task');persist();renderTasks();
+  const hour=Number(document.getElementById('task-hour').value),minute=Number(document.getElementById('task-minute').value);
+  if(!Number.isInteger(hour)||hour<0||hour>23||!Number.isInteger(minute)||minute<0||minute>55||minute%5!==0)return;
+  const time=`${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}`;
+  addTask(cType,time);closeModal('modal-task');
 }
 
 // ── TIMELINE ──
@@ -728,7 +847,7 @@ function renderTimeline(){
     if(showLine){const p=Math.min(96,Math.max(4,(mPast/30)*100));html+=`<div class="now-line" style="top:${p}%;"><div class="now-dot"></div></div>`;}
     html+=`<div class="time-col">${s.min===0?`<div class="hour-lbl">${String(s.hour).padStart(2,'0')}</div>`:''}<div class="min-lbl">${s.min===0?'00':'30'}</div></div>`;
     html+=`<div class="slot-body" onclick="openSlotEdit(${i})"><div class="slot-top">`;
-    if(s.tag!=='empty')html+=`<span class="tag ${TC[s.tag]}">${TL[s.tag]}</span>`;
+    if(s.tag!=='empty'){const info=categoryInfo(s.tag);html+=`<span class="tag" style="background:${info.background};color:${info.color}">${esc(info.name)}</span>`;}
     (s.linkedIds||[]).forEach(tid=>{const t=[...musts,...goods].find(x=>x.id===tid);if(t)html+=`<span class="slot-linked">${esc(t.text.length>9?t.text.slice(0,9)+'…':t.text)}</span>`;});
     html+=`</div>`;
     if(s.note)html+=`<div class="slot-note-text">${esc(s.note).replace(/\n/g,'<br>')}</div>`;
@@ -750,7 +869,11 @@ function openSlotEdit(idx){
   setTimeout(()=>document.getElementById('slot-note-input').focus(),300);
 }
 function renderTagPicker(){
-  document.getElementById('tag-picker').innerHTML=TAGS.map(t=>{const[bg,clr]=TP[t].split(':');return`<div class="tag-pick${selTag===t?' sel':''}" style="background:${bg};color:${clr};" onclick="selTagFn('${t}')">${TL[t]}</div>`;}).join('');
+  const categories=[...TAGS,...customCategories.map(category=>category.id)];
+  const picker=document.getElementById('tag-picker');
+  picker.innerHTML=categories.map(tag=>{const info=categoryInfo(tag);return`<button type="button" class="tag-pick${selTag===tag?' sel':''}" style="background:${info.background};color:${info.color};" data-tag="${tag}">${esc(info.name)}</button>`;}).join('')+
+    '<button type="button" class="tag-add" onclick="openCategoryModal(true)">+ 카테고리</button>';
+  picker.querySelectorAll('[data-tag]').forEach(button=>button.addEventListener('click',()=>selTagFn(button.dataset.tag)));
 }
 function selTagFn(t){selTag=t;renderTagPicker();}
 function renderLinkList(){
@@ -772,11 +895,9 @@ function openReport(){
   const md=musts.filter(t=>t.done).length,mt=musts.length;
   const gd=goods.filter(t=>t.done).length,gt=goods.length;
   const score=Math.round((mt?md/mt*60:0)+(gt?gd/gt*40:0));
-  const wm=slots.filter(s=>s.tag==='work').length*30;
-  const mm=slots.filter(s=>s.tag==='meeting').length*30;
-  const bm=slots.filter(s=>s.tag==='break').length*30;
-  const em=slots.filter(s=>s.tag==='exercise').length*30;
   const filled=slots.filter(s=>s.tag!=='empty').length;
+  const usedCategories=[...new Set(slots.filter(s=>s.tag!=='empty').map(s=>s.tag))];
+  const categoryRows=usedCategories.map(tag=>`<div class="report-row"><span>${esc(categoryInfo(tag).name)}</span><span class="report-val">${slots.filter(slot=>slot.tag===tag).length*30}m</span></div>`).join('');
   const emoji=score>=80?'🌟':score>=60?'👍':'💪';
   const msg=score>=80?'훌륭한 하루':score>=60?'잘 하셨습니다':'내일 더 잘 할 수 있어요';
   document.getElementById('report-body').innerHTML=`
@@ -787,10 +908,7 @@ function openReport(){
     </div>
     <div class="report-section"><h3>시간 분배</h3>
       <div class="report-row"><span>기록 시간</span><span class="report-val">${(filled*0.5).toFixed(1)}h</span></div>
-      <div class="report-row"><span>업무</span><span class="report-val">${wm}m</span></div>
-      <div class="report-row"><span>미팅</span><span class="report-val">${mm}m</span></div>
-      <div class="report-row"><span>휴식</span><span class="report-val">${bm}m</span></div>
-      <div class="report-row"><span>운동</span><span class="report-val">${em}m</span></div>
+      ${categoryRows}
     </div>
     ${musts.filter(t=>!t.done).length?`<div class="report-section"><h3>미완료</h3>${musts.filter(t=>!t.done).map(t=>`<div class="report-row"><span>${esc(t.text)}</span><span style="color:var(--ink-3);">○</span></div>`).join('')}</div>`:''}`;
   document.getElementById('modal-report').classList.add('show');
@@ -820,11 +938,10 @@ function renderCalendar(){
     if(hasData){totalScore+=score;scoredDays++;}
     if(data?.slots)totalWork+=data.slots.filter(s=>s.tag==='work').length;
     if(data?.mustTasks){totalMust+=data.mustTasks.length;totalMustDone+=data.mustTasks.filter(t=>t.done).length;}
-    const dotColors={work:'#007AFF',break:'#34C759',meeting:'#AF52DE',meal:'#FF9500',exercise:'#FF2D55'};
     let dotsHtml='';
     if(data?.slots){
       const tagSet=new Set(data.slots.filter(s=>s.tag!=='empty').map(s=>s.tag));
-      [...tagSet].slice(0,4).forEach(tag=>{dotsHtml+=`<div class="cal-dot" style="background:${dotColors[tag]||'#ccc'}"></div>`;});
+      [...tagSet].slice(0,4).forEach(tag=>{dotsHtml+=`<div class="cal-dot" style="background:${categoryInfo(tag).color}"></div>`;});
     }
     const clr=hasData?scoreColor(score):'';
     const barColor=score>=80?'#007AFF':score>=60?'#34C759':score>=40?'#FF9500':'#FF3B30';
@@ -862,17 +979,16 @@ function openDaySheet(dKey,d,dow){
   }else{
     const md=data.mustTasks?.filter(t=>t.done).length||0,mt=data.mustTasks?.length||0;
     const gd=data.goodTasks?.filter(t=>t.done).length||0,gt=data.goodTasks?.length||0;
-    const wm=(data.slots?.filter(s=>s.tag==='work').length||0)*30;
-    const mm=(data.slots?.filter(s=>s.tag==='meeting').length||0)*30;
     const filled=data.slots?.filter(s=>s.tag!=='empty').length||0;
+    const usedCategories=[...new Set((data.slots||[]).filter(s=>s.tag!=='empty').map(s=>s.tag))];
+    const categoryRows=usedCategories.map(tag=>`<div class="ds-row"><span>${esc(categoryInfo(tag).name)}</span><span class="ds-val">${data.slots.filter(slot=>slot.tag===tag).length*30}m</span></div>`).join('');
     const doneM=data.mustTasks?.filter(t=>t.done)||[];
     const undoneM=data.mustTasks?.filter(t=>!t.done)||[];
     document.getElementById('ds-body').innerHTML=`
       <div class="ds-row"><span>Must 완료</span><span class="ds-val">${md} / ${mt}</span></div>
       <div class="ds-row"><span>Good 완료</span><span class="ds-val">${gd} / ${gt}</span></div>
       <div class="ds-row"><span>기록 시간</span><span class="ds-val">${(filled*0.5).toFixed(1)}h</span></div>
-      <div class="ds-row"><span>업무</span><span class="ds-val">${wm}m</span></div>
-      <div class="ds-row"><span>미팅</span><span class="ds-val">${mm}m</span></div>
+      ${categoryRows}
       ${doneM.length||undoneM.length?`<div style="margin-top:10px;">${doneM.map(t=>`<div class="ds-task done">✓ ${esc(t.text)}</div>`).join('')}${undoneM.map(t=>`<div class="ds-task">○ ${esc(t.text)}</div>`).join('')}</div>`:''}`;
   }
   document.getElementById('day-sheet-bg').classList.add('show');
@@ -915,9 +1031,59 @@ function schedReport(){
 
 // ── SETTINGS ──
 function openSettings(){document.getElementById('modal-settings').classList.add('show');}
-function exportData(){const blob=new Blob([JSON.stringify(loadAll(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daily_${getKey(0)}.json`;a.click();}
+function exportData(){
+  try{
+    const data=loadAll();
+    if(window.dailyDesktop){
+      if(window.dailyDesktop.exportData(data))alert('JSON 파일로 내보냈습니다.');
+      return;
+    }
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daily_${getKey(0)}.json`;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }catch(error){alert(`내보내기 실패: ${error.message}`);}
+}
+async function importData(){
+  try{
+    let incoming;
+    if(window.dailyDesktop)incoming=window.dailyDesktop.importData();
+    else {
+      const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
+      const file=await new Promise(resolve=>{input.onchange=()=>resolve(input.files[0]);input.click();});
+      if(!file)return;
+      incoming=JSON.parse(await file.text());
+      if(!incoming||typeof incoming!=='object'||Array.isArray(incoming)||
+        !Object.entries(incoming).every(([day,record])=>day===CATEGORY_KEY?
+          Array.isArray(record)&&record.every(category=>category&&typeof category.id==='string'&&typeof category.name==='string'&&typeof category.color==='string'):
+          /^\d{4}-\d{2}-\d{2}$/.test(day)&&record&&Array.isArray(record.mustTasks)&&Array.isArray(record.goodTasks)&&Array.isArray(record.slots)))
+        throw new Error('Daily JSON 파일 형식이 아닙니다.');
+    }
+    if(!incoming)return;
+    const current=loadAll();
+    const incomingDays=Object.keys(incoming).filter(day=>day!==CATEGORY_KEY);
+    const overlap=incomingDays.filter(day=>day in current).length;
+    const importedCategories=(incoming[CATEGORY_KEY]||[]).length;
+    const message=`${incomingDays.length}일의 기록${importedCategories?`과 카테고리 ${importedCategories}개`:''}를 가져올까요?`+
+      (overlap?`\n같은 날짜 ${overlap}일의 기존 기록은 가져온 기록으로 바뀝니다.`:'');
+    if(!confirm(message))return;
+    const categories=new Map((current[CATEGORY_KEY]||[]).map(category=>[category.id,category]));
+    for(const category of incoming[CATEGORY_KEY]||[]){
+      if(categories.has(category.id)&&JSON.stringify(categories.get(category.id))!==JSON.stringify(category))throw new Error('카테고리 ID가 충돌합니다. 기존 기록은 변경하지 않았습니다.');
+      categories.set(category.id,category);
+    }
+    const merged={...current,...incoming,[CATEGORY_KEY]:[...categories.values()]};
+    saveAll(merged);customCategories=merged[CATEGORY_KEY];
+    loadDay();updateDate();renderTasks();renderTimeline();renderCalendar();
+    closeModal('modal-settings');
+    alert('기록을 가져왔습니다.');
+  }catch(error){alert(`가져오기 실패: ${error.message}`);}
+}
+function showDataLocation(){
+  if(window.dailyDesktop)alert(`기록 파일:\n${window.dailyDesktop.dataLocation()}`);
+  else alert('이 브라우저의 로컬 저장소에 기록됩니다.');
+}
 function clearToday(){if(!confirm(`${key} 데이터를 초기화할까요?`))return;const all=loadAll();delete all[key];saveAll(all);loadDay();renderTasks();renderTimeline();}
-function clearAll(){if(!confirm('모든 데이터를 삭제합니다.'))return;localStorage.removeItem(SK);loadDay();renderTasks();renderTimeline();}
+function clearAll(){if(!confirm('모든 데이터를 삭제합니다.'))return;saveAll({});customCategories=[];loadDay();renderTasks();renderTimeline();renderCalendar();}
 
 // ── PAGE ──
 function switchPage(name){
@@ -936,17 +1102,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelec
 // ── UTIL ──
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-// ── PWA: Service Worker ──
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').then(()=>console.log('SW 등록 완료')).catch(e=>console.log('SW 실패',e));
-  });
-}
-
 // ── INIT ──
-loadDay();loadNotif();updateDate();renderTasks();renderTimeline();
+loadCategories();loadDay();loadNotif();updateDate();renderTasks();renderTimeline();
 if(nCfg.active&&Notification.permission==='granted')setupTimers();
 setInterval(()=>{if(offset===0)renderTimeline();},60000);
+if(location.protocol==='https:'&&'serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 </script>
 </body>
 </html>
